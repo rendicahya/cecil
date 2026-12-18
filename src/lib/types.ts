@@ -20,9 +20,20 @@ export interface GeneratedStory {
 	facts: StoryFact[];
 }
 
+/** open: answered in the child's own words; yesno: ya/tidak; choice: pick one of the options. */
+export type QuestionKind = 'open' | 'yesno' | 'choice';
+
+export interface QuestionOption {
+	text: string;
+	emoji?: string;
+}
+
 export interface StoryQuestion {
 	id: string;
+	kind: QuestionKind;
 	text: string;
+	/** Only for multiple-choice questions, already shuffled. */
+	options?: QuestionOption[];
 	/** The fact from the story that answers this question. */
 	answer: string;
 	emoji?: string;

@@ -160,6 +160,18 @@
 					<span class="font-display font-bold opacity-60">{i + 1}.</span>
 					<span>
 						{question.text}
+						{#if question.options}
+							<span class="mt-1 flex flex-wrap gap-1">
+								{#each question.options as option (option.text)}
+									<span
+										class="rounded-full bg-[var(--card-accent)]/30 px-2 py-0.5 text-xs font-semibold sm:text-sm dark:bg-[var(--card-accent-dark)]/30"
+									>
+										{#if option.emoji}<span aria-hidden="true">{option.emoji}</span>{/if}
+										{option.text}
+									</span>
+								{/each}
+							</span>
+						{/if}
 						{#if answers.visible}
 							<span class="ml-1">{question.answer}</span>
 						{/if}
