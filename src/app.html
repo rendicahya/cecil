@@ -1,7 +1,12 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" translate="no">
 	<head>
 		<meta charset="utf-8" />
+		<!-- The app switches its own language. A browser's page translation
+		     (Chrome/Brave on Android offer it for English pages) swaps out text
+		     nodes, so later Svelte updates never reach the screen and the cards
+		     look stuck after switching back to Indonesian. -->
+		<meta name="google" content="notranslate" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="text-scale" content="scale" />
 		<meta name="theme-color" content="#FFF3B0" />
