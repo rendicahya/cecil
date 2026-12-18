@@ -19,7 +19,7 @@ function createCard(
 		id: createId(),
 		color: pickNextColor(previousColor),
 		story,
-		questions: generateQuestions(story.facts, difficulty, language)
+		questions: generateQuestions(story.facts, difficulty, language, story.math)
 	};
 }
 

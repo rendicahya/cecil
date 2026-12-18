@@ -1,4 +1,5 @@
 import type { Difficulty, GeneratedStory, Language } from '../types';
+import { generateMathStory } from './math';
 import { pickStoryTemplate } from './templates';
 import { CHARACTERS, EMOJI as ID_EMOJI } from './wordbank';
 import { EMOJI as EN_EMOJI } from './wordbank.en';
@@ -7,6 +8,9 @@ const EMOJI_BY_LANGUAGE: Record<Language, Record<string, string>> = {
 	id: ID_EMOJI,
 	en: EN_EMOJI
 };
+
+/** About one card in four is a story with numbers and a sum to work out. */
+const MATH_SHARE = 0.25;
 
 /** Shown next to the main character, whose name may be a custom one. */
 const CHARACTER_EMOJI = '🧒';
@@ -35,8 +39,11 @@ export function generateStory(
 	names: readonly string[] = [],
 	mixBuiltIn = false
 ): GeneratedStory {
-	const template = pickStoryTemplate(difficulty, language);
-	const story = template(characterPool(names, mixBuiltIn));
+	const pool = characterPool(names, mixBuiltIn);
+	const story =
+		Math.random() < MATH_SHARE
+			? generateMathStory(difficulty, language, pool)
+			: pickStoryTemplate(difficulty, language)(pool);
 	const emoji = EMOJI_BY_LANGUAGE[language];
 	return {
 		...story,
