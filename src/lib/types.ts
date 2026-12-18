@@ -11,6 +11,8 @@ export interface StoryFact {
 	key: StoryFactKey;
 	/** The fragment of text as it literally appears in the story. */
 	value: string;
+	/** Picture hint for the fact, shown on the card. */
+	emoji?: string;
 }
 
 export interface GeneratedStory {
@@ -21,6 +23,9 @@ export interface GeneratedStory {
 export interface StoryQuestion {
 	id: string;
 	text: string;
+	/** The fact from the story that answers this question. */
+	answer: string;
+	emoji?: string;
 }
 
 export interface StoryCardData {

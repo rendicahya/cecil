@@ -10,9 +10,10 @@ const BUFFER_AHEAD = 3;
 function createCard(
 	previousColor: CardColorName | null,
 	difficulty: Difficulty,
-	language: Language
+	language: Language,
+	names: readonly string[]
 ): StoryCardData {
-	const story = generateStory(difficulty, language);
+	const story = generateStory(difficulty, language, names);
 	return {
 		id: createId(),
 		color: pickNextColor(previousColor),
@@ -31,10 +32,27 @@ export class CardDeck {
 	index = $state(0);
 	private difficulty: Difficulty;
 	private language: Language;
+	private names: readonly string[];
 
-	constructor(difficulty: Difficulty = 'medium', language: Language = 'id') {
+	constructor(
+		difficulty: Difficulty = 'medium',
+		language: Language = 'id',
+		names: readonly string[] = []
+	) {
 		this.difficulty = difficulty;
 		this.language = language;
+		this.names = [...names];
+		this.fillBuffer();
+	}
+
+	/**
+	 * New names only affect cards ahead: the one on screen stays put so a
+	 * story being read isn't yanked away.
+	 */
+	setNames(names: readonly string[]) {
+		if (names.length === this.names.length && names.every((n, i) => n === this.names[i])) return;
+		this.names = [...names];
+		this.cards = this.cards.slice(0, this.index + 1);
 		this.fillBuffer();
 	}
 
@@ -83,7 +101,7 @@ export class CardDeck {
 	private fillBuffer() {
 		while (this.cards.length - this.index < BUFFER_AHEAD) {
 			const previousColor = this.cards.at(-1)?.color ?? null;
-			this.cards.push(createCard(previousColor, this.difficulty, this.language));
+			this.cards.push(createCard(previousColor, this.difficulty, this.language, this.names));
 		}
 	}
 }

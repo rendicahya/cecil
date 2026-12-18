@@ -3,6 +3,7 @@
 	import { CardDeck } from '$lib/stores/cardDeck.svelte';
 	import { difficultyStore } from '$lib/stores/difficulty.svelte';
 	import { languageStore } from '$lib/stores/language.svelte';
+	import { namesStore } from '$lib/stores/names.svelte';
 	import { t } from '$lib/i18n';
 	import type { StoryCardData } from '$lib/types';
 	import StoryCard from './StoryCard.svelte';
@@ -11,7 +12,7 @@
 	// Story/question generation must only happen in the browser, so the deck
 	// is created on the client, never during prerendering.
 	let deck: CardDeck | null = $state(
-		browser ? new CardDeck(difficultyStore.current, languageStore.current) : null
+		browser ? new CardDeck(difficultyStore.current, languageStore.current, namesStore.list) : null
 	);
 
 	// Switching difficulty or language reshapes the stories/questions ahead, so the deck resets.
@@ -20,6 +21,9 @@
 	});
 	$effect(() => {
 		deck?.setLanguage(languageStore.current);
+	});
+	$effect(() => {
+		deck?.setNames([...namesStore.list]);
 	});
 
 	const SWIPE_DISTANCE_THRESHOLD = 110;

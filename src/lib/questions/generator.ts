@@ -63,8 +63,20 @@ export function generateQuestions(
 		chosenKeys.push(key);
 	}
 
+	const emojiByKey = new Map(facts.map((f) => [f.key, f.emoji]));
+
 	return chosenKeys.map((key) => ({
 		id: createId(),
-		text: builders[key](get)
+		text: builders[key](get),
+		answer: formatAnswer(key, valueByKey.get(key) ?? '', language),
+		emoji: emojiByKey.get(key)
 	}));
+}
+
+/** "Why" answers read better as a full phrase ("To …" / "Untuk …"). */
+const REASON_PREFIX: Record<Language, string> = { id: 'untuk ', en: 'to ' };
+
+function formatAnswer(key: StoryFactKey, value: string, language: Language): string {
+	const phrase = key === 'reason' ? REASON_PREFIX[language] + value : value;
+	return phrase.charAt(0).toUpperCase() + phrase.slice(1);
 }

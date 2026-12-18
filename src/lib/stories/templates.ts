@@ -3,20 +3,19 @@ import { pickOne } from '../utils/random';
 import * as idWords from './wordbank';
 import * as enWords from './wordbank.en';
 
-type StoryTemplate = () => GeneratedStory;
+type StoryTemplate = (names: readonly string[]) => GeneratedStory;
 
 function fact(key: StoryFact['key'], value: string): StoryFact {
 	return { key, value };
 }
 
 function buildEnTemplates(): Record<Difficulty, StoryTemplate[]> {
-	const { CHARACTERS, DESTINATIONS, TRANSPORTS, ITEMS, COMPANIONS, ACTIVITIES, REASONS, TIMES } =
-		enWords;
+	const { DESTINATIONS, TRANSPORTS, ITEMS, COMPANIONS, ACTIVITIES, REASONS, TIMES } = enWords;
 
 	// Short, single-clause stories with only two or three facts to remember.
 	const easy: StoryTemplate[] = [
-		() => {
-			const character = pickOne(CHARACTERS);
+		(names) => {
+			const character = pickOne(names);
 			const destination = pickOne(DESTINATIONS);
 			return {
 				text: `${character} went to ${destination}.`,
@@ -24,8 +23,8 @@ function buildEnTemplates(): Record<Difficulty, StoryTemplate[]> {
 			};
 		},
 
-		() => {
-			const character = pickOne(CHARACTERS);
+		(names) => {
+			const character = pickOne(names);
 			const destination = pickOne(DESTINATIONS);
 			const companion = pickOne(COMPANIONS);
 			return {
@@ -38,8 +37,8 @@ function buildEnTemplates(): Record<Difficulty, StoryTemplate[]> {
 			};
 		},
 
-		() => {
-			const character = pickOne(CHARACTERS);
+		(names) => {
+			const character = pickOne(names);
 			const transport = pickOne(TRANSPORTS);
 			const destination = pickOne(DESTINATIONS);
 			return {
@@ -52,8 +51,8 @@ function buildEnTemplates(): Record<Difficulty, StoryTemplate[]> {
 			};
 		},
 
-		() => {
-			const character = pickOne(CHARACTERS);
+		(names) => {
+			const character = pickOne(names);
 			const item = pickOne(ITEMS);
 			const destination = pickOne(DESTINATIONS);
 			return {
@@ -62,8 +61,8 @@ function buildEnTemplates(): Record<Difficulty, StoryTemplate[]> {
 			};
 		},
 
-		() => {
-			const character = pickOne(CHARACTERS);
+		(names) => {
+			const character = pickOne(names);
 			const time = pickOne(TIMES);
 			const destination = pickOne(DESTINATIONS);
 			return {
@@ -75,8 +74,8 @@ function buildEnTemplates(): Record<Difficulty, StoryTemplate[]> {
 
 	// Four or five facts per story, one supporting sentence.
 	const medium: StoryTemplate[] = [
-		() => {
-			const character = pickOne(CHARACTERS);
+		(names) => {
+			const character = pickOne(names);
 			const time = pickOne(TIMES);
 			const destination = pickOne(DESTINATIONS);
 			const transport = pickOne(TRANSPORTS);
@@ -93,8 +92,8 @@ function buildEnTemplates(): Record<Difficulty, StoryTemplate[]> {
 			};
 		},
 
-		() => {
-			const character = pickOne(CHARACTERS);
+		(names) => {
+			const character = pickOne(names);
 			const destination = pickOne(DESTINATIONS);
 			const companion = pickOne(COMPANIONS);
 			const activity = pickOne(ACTIVITIES);
@@ -109,8 +108,8 @@ function buildEnTemplates(): Record<Difficulty, StoryTemplate[]> {
 			};
 		},
 
-		() => {
-			const character = pickOne(CHARACTERS);
+		(names) => {
+			const character = pickOne(names);
 			const transport = pickOne(TRANSPORTS);
 			const destination = pickOne(DESTINATIONS);
 			const reason = pickOne(REASONS);
@@ -125,8 +124,8 @@ function buildEnTemplates(): Record<Difficulty, StoryTemplate[]> {
 			};
 		},
 
-		() => {
-			const character = pickOne(CHARACTERS);
+		(names) => {
+			const character = pickOne(names);
 			const time = pickOne(TIMES);
 			const item = pickOne(ITEMS);
 			const destination = pickOne(DESTINATIONS);
@@ -143,8 +142,8 @@ function buildEnTemplates(): Record<Difficulty, StoryTemplate[]> {
 			};
 		},
 
-		() => {
-			const character = pickOne(CHARACTERS);
+		(names) => {
+			const character = pickOne(names);
 			const companion = pickOne(COMPANIONS);
 			const transport = pickOne(TRANSPORTS);
 			const destination = pickOne(DESTINATIONS);
@@ -159,8 +158,8 @@ function buildEnTemplates(): Record<Difficulty, StoryTemplate[]> {
 			};
 		},
 
-		() => {
-			const character = pickOne(CHARACTERS);
+		(names) => {
+			const character = pickOne(names);
 			const destination = pickOne(DESTINATIONS);
 			const reason = pickOne(REASONS);
 			const activity = pickOne(ACTIVITIES);
@@ -175,8 +174,8 @@ function buildEnTemplates(): Record<Difficulty, StoryTemplate[]> {
 			};
 		},
 
-		() => {
-			const character = pickOne(CHARACTERS);
+		(names) => {
+			const character = pickOne(names);
 			const item = pickOne(ITEMS);
 			const destination = pickOne(DESTINATIONS);
 			const companion = pickOne(COMPANIONS);
@@ -194,8 +193,8 @@ function buildEnTemplates(): Record<Difficulty, StoryTemplate[]> {
 
 	// Longer, two-sentence stories that pack five or six facts to track.
 	const hard: StoryTemplate[] = [
-		() => {
-			const character = pickOne(CHARACTERS);
+		(names) => {
+			const character = pickOne(names);
 			const time = pickOne(TIMES);
 			const destination = pickOne(DESTINATIONS);
 			const companion = pickOne(COMPANIONS);
@@ -214,8 +213,8 @@ function buildEnTemplates(): Record<Difficulty, StoryTemplate[]> {
 			};
 		},
 
-		() => {
-			const character = pickOne(CHARACTERS);
+		(names) => {
+			const character = pickOne(names);
 			const destination = pickOne(DESTINATIONS);
 			const companion = pickOne(COMPANIONS);
 			const reason = pickOne(REASONS);
@@ -232,8 +231,8 @@ function buildEnTemplates(): Record<Difficulty, StoryTemplate[]> {
 			};
 		},
 
-		() => {
-			const character = pickOne(CHARACTERS);
+		(names) => {
+			const character = pickOne(names);
 			const transport = pickOne(TRANSPORTS);
 			const destination = pickOne(DESTINATIONS);
 			const reason = pickOne(REASONS);
@@ -250,8 +249,8 @@ function buildEnTemplates(): Record<Difficulty, StoryTemplate[]> {
 			};
 		},
 
-		() => {
-			const character = pickOne(CHARACTERS);
+		(names) => {
+			const character = pickOne(names);
 			const time = pickOne(TIMES);
 			const item = pickOne(ITEMS);
 			const destination = pickOne(DESTINATIONS);
@@ -270,8 +269,8 @@ function buildEnTemplates(): Record<Difficulty, StoryTemplate[]> {
 			};
 		},
 
-		() => {
-			const character = pickOne(CHARACTERS);
+		(names) => {
+			const character = pickOne(names);
 			const companion = pickOne(COMPANIONS);
 			const transport = pickOne(TRANSPORTS);
 			const destination = pickOne(DESTINATIONS);
@@ -295,12 +294,11 @@ function buildEnTemplates(): Record<Difficulty, StoryTemplate[]> {
 }
 
 function buildIdTemplates(): Record<Difficulty, StoryTemplate[]> {
-	const { CHARACTERS, DESTINATIONS, TRANSPORTS, ITEMS, COMPANIONS, ACTIVITIES, REASONS, TIMES } =
-		idWords;
+	const { DESTINATIONS, TRANSPORTS, ITEMS, COMPANIONS, ACTIVITIES, REASONS, TIMES } = idWords;
 
 	const easy: StoryTemplate[] = [
-		() => {
-			const character = pickOne(CHARACTERS);
+		(names) => {
+			const character = pickOne(names);
 			const destination = pickOne(DESTINATIONS);
 			return {
 				text: `${character} pergi ke ${destination}.`,
@@ -308,8 +306,8 @@ function buildIdTemplates(): Record<Difficulty, StoryTemplate[]> {
 			};
 		},
 
-		() => {
-			const character = pickOne(CHARACTERS);
+		(names) => {
+			const character = pickOne(names);
 			const destination = pickOne(DESTINATIONS);
 			const companion = pickOne(COMPANIONS);
 			return {
@@ -322,8 +320,8 @@ function buildIdTemplates(): Record<Difficulty, StoryTemplate[]> {
 			};
 		},
 
-		() => {
-			const character = pickOne(CHARACTERS);
+		(names) => {
+			const character = pickOne(names);
 			const transport = pickOne(TRANSPORTS);
 			const destination = pickOne(DESTINATIONS);
 			return {
@@ -336,8 +334,8 @@ function buildIdTemplates(): Record<Difficulty, StoryTemplate[]> {
 			};
 		},
 
-		() => {
-			const character = pickOne(CHARACTERS);
+		(names) => {
+			const character = pickOne(names);
 			const item = pickOne(ITEMS);
 			const destination = pickOne(DESTINATIONS);
 			return {
@@ -346,8 +344,8 @@ function buildIdTemplates(): Record<Difficulty, StoryTemplate[]> {
 			};
 		},
 
-		() => {
-			const character = pickOne(CHARACTERS);
+		(names) => {
+			const character = pickOne(names);
 			const time = pickOne(TIMES);
 			const destination = pickOne(DESTINATIONS);
 			return {
@@ -360,8 +358,8 @@ function buildIdTemplates(): Record<Difficulty, StoryTemplate[]> {
 	// The original set: four or five facts per story, one supporting sentence.
 	const medium: StoryTemplate[] = [
 		// time + destination + transport + item
-		() => {
-			const character = pickOne(CHARACTERS);
+		(names) => {
+			const character = pickOne(names);
 			const time = pickOne(TIMES);
 			const destination = pickOne(DESTINATIONS);
 			const transport = pickOne(TRANSPORTS);
@@ -379,8 +377,8 @@ function buildIdTemplates(): Record<Difficulty, StoryTemplate[]> {
 		},
 
 		// destination + companion + activity
-		() => {
-			const character = pickOne(CHARACTERS);
+		(names) => {
+			const character = pickOne(names);
 			const destination = pickOne(DESTINATIONS);
 			const companion = pickOne(COMPANIONS);
 			const activity = pickOne(ACTIVITIES);
@@ -396,8 +394,8 @@ function buildIdTemplates(): Record<Difficulty, StoryTemplate[]> {
 		},
 
 		// transport + destination + reason
-		() => {
-			const character = pickOne(CHARACTERS);
+		(names) => {
+			const character = pickOne(names);
 			const transport = pickOne(TRANSPORTS);
 			const destination = pickOne(DESTINATIONS);
 			const reason = pickOne(REASONS);
@@ -413,8 +411,8 @@ function buildIdTemplates(): Record<Difficulty, StoryTemplate[]> {
 		},
 
 		// time + item + destination + activity
-		() => {
-			const character = pickOne(CHARACTERS);
+		(names) => {
+			const character = pickOne(names);
 			const time = pickOne(TIMES);
 			const item = pickOne(ITEMS);
 			const destination = pickOne(DESTINATIONS);
@@ -432,8 +430,8 @@ function buildIdTemplates(): Record<Difficulty, StoryTemplate[]> {
 		},
 
 		// companion + transport + destination
-		() => {
-			const character = pickOne(CHARACTERS);
+		(names) => {
+			const character = pickOne(names);
 			const companion = pickOne(COMPANIONS);
 			const transport = pickOne(TRANSPORTS);
 			const destination = pickOne(DESTINATIONS);
@@ -449,8 +447,8 @@ function buildIdTemplates(): Record<Difficulty, StoryTemplate[]> {
 		},
 
 		// destination + reason + activity
-		() => {
-			const character = pickOne(CHARACTERS);
+		(names) => {
+			const character = pickOne(names);
 			const destination = pickOne(DESTINATIONS);
 			const reason = pickOne(REASONS);
 			const activity = pickOne(ACTIVITIES);
@@ -466,8 +464,8 @@ function buildIdTemplates(): Record<Difficulty, StoryTemplate[]> {
 		},
 
 		// item + destination + companion
-		() => {
-			const character = pickOne(CHARACTERS);
+		(names) => {
+			const character = pickOne(names);
 			const item = pickOne(ITEMS);
 			const destination = pickOne(DESTINATIONS);
 			const companion = pickOne(COMPANIONS);
@@ -485,8 +483,8 @@ function buildIdTemplates(): Record<Difficulty, StoryTemplate[]> {
 
 	// Longer, two-sentence stories that pack five or six facts to track.
 	const hard: StoryTemplate[] = [
-		() => {
-			const character = pickOne(CHARACTERS);
+		(names) => {
+			const character = pickOne(names);
 			const time = pickOne(TIMES);
 			const destination = pickOne(DESTINATIONS);
 			const companion = pickOne(COMPANIONS);
@@ -505,8 +503,8 @@ function buildIdTemplates(): Record<Difficulty, StoryTemplate[]> {
 			};
 		},
 
-		() => {
-			const character = pickOne(CHARACTERS);
+		(names) => {
+			const character = pickOne(names);
 			const destination = pickOne(DESTINATIONS);
 			const companion = pickOne(COMPANIONS);
 			const reason = pickOne(REASONS);
@@ -523,8 +521,8 @@ function buildIdTemplates(): Record<Difficulty, StoryTemplate[]> {
 			};
 		},
 
-		() => {
-			const character = pickOne(CHARACTERS);
+		(names) => {
+			const character = pickOne(names);
 			const transport = pickOne(TRANSPORTS);
 			const destination = pickOne(DESTINATIONS);
 			const reason = pickOne(REASONS);
@@ -541,8 +539,8 @@ function buildIdTemplates(): Record<Difficulty, StoryTemplate[]> {
 			};
 		},
 
-		() => {
-			const character = pickOne(CHARACTERS);
+		(names) => {
+			const character = pickOne(names);
 			const time = pickOne(TIMES);
 			const item = pickOne(ITEMS);
 			const destination = pickOne(DESTINATIONS);
@@ -561,8 +559,8 @@ function buildIdTemplates(): Record<Difficulty, StoryTemplate[]> {
 			};
 		},
 
-		() => {
-			const character = pickOne(CHARACTERS);
+		(names) => {
+			const character = pickOne(names);
 			const companion = pickOne(COMPANIONS);
 			const transport = pickOne(TRANSPORTS);
 			const destination = pickOne(DESTINATIONS);

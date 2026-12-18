@@ -17,7 +17,9 @@ export default defineConfig({
 					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 			},
 			adapter: adapter({ fallback: '404.html' }),
-			paths: { base }
+			paths: { base },
+			// Ask the server for a newer build every 10 s; the page offers a reload when one appears.
+			version: { pollInterval: 10_000 }
 		})
 	]
 });

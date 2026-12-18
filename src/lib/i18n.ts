@@ -24,7 +24,22 @@ const STRINGS = {
 		fullscreenExit: 'Keluar dari layar penuh',
 		speakStart: 'Bacakan cerita',
 		speakStop: 'Hentikan bacaan',
-		voiceSelectLabel: 'Pilih suara'
+		voiceSelectLabel: 'Pilih suara',
+		answersShow: 'Lihat jawaban',
+		answersHide: 'Sembunyikan jawaban',
+		answersTitle: 'Jawaban',
+		namesButton: 'Nama di cerita',
+		namesTitle: 'Nama di cerita',
+		namesHint:
+			'Tambahkan nama anak atau teman-temannya agar mereka jadi tokoh cerita. Jika kosong, Cecil memakai nama bawaan.',
+		namesPlaceholder: 'Tulis nama…',
+		namesAdd: 'Tambah',
+		namesRemove: 'Hapus',
+		namesEmpty: 'Belum ada nama. Cerita memakai nama bawaan.',
+		namesFull: 'Daftar nama sudah penuh.',
+		close: 'Tutup',
+		updateAvailable: 'Versi baru Cecil tersedia.',
+		updateReload: 'Muat ulang'
 	},
 	en: {
 		pageTitle: 'Cecil — Little Stories',
@@ -48,7 +63,22 @@ const STRINGS = {
 		fullscreenExit: 'Exit fullscreen',
 		speakStart: 'Read story aloud',
 		speakStop: 'Stop reading',
-		voiceSelectLabel: 'Choose voice'
+		voiceSelectLabel: 'Choose voice',
+		answersShow: 'Show answers',
+		answersHide: 'Hide answers',
+		answersTitle: 'Answers',
+		namesButton: 'Names in the stories',
+		namesTitle: 'Names in the stories',
+		namesHint:
+			"Add your child's name or their friends' names to make them the stars of the stories. If empty, Cecil uses its built-in names.",
+		namesPlaceholder: 'Type a name…',
+		namesAdd: 'Add',
+		namesRemove: 'Remove',
+		namesEmpty: 'No names yet. Stories use the built-in names.',
+		namesFull: 'The name list is full.',
+		close: 'Close',
+		updateAvailable: 'A new version of Cecil is available.',
+		updateReload: 'Reload'
 	}
 } satisfies Record<Language, Record<string, string>>;
 

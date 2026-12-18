@@ -29,6 +29,21 @@ Setiap kartu juga punya tombol untuk membacakan ceritanya (text-to-speech)
 🔊 langsung dari browser, lengkap dengan pilihan suara jika perangkat
 menyediakan lebih dari satu voice untuk bahasa yang aktif.
 
+Fitur lainnya:
+
+- 👀 **Lihat jawaban**: tombol di bagian pertanyaan membuka panel berisi
+  jawaban tiap pertanyaan, diambil langsung dari isi cerita.
+- 🚲 **Emoji di kartu**: setiap tempat, kendaraan, barang, teman, kegiatan,
+  alasan, dan waktu dalam cerita punya emoji sebagai petunjuk gambar.
+- 🧒 **Nama di cerita**: orang tua bisa menambahkan nama anak atau
+  teman-temannya (tombol 👥 di header) supaya mereka jadi tokoh cerita.
+  Nama disimpan di `localStorage` perangkat. Jika daftar kosong, Cecil
+  memakai nama bawaan.
+- 📱 **PWA dan offline**: Cecil bisa dipasang di HP atau desktop dan tetap
+  berjalan tanpa internet (service worker menyimpan aplikasi di cache).
+- 🔄 **Cek update otomatis**: setiap 10 detik aplikasi mengecek apakah ada
+  versi baru. Jika ada, muncul banner dengan tombol "Muat ulang".
+
 ## Tech stack 🛠️
 
 - SvelteKit + Svelte 5 (runes) + TypeScript
