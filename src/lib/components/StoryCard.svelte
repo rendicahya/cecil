@@ -1,3 +1,9 @@
+<script lang="ts" module>
+	// Shared by every card, so once answers are shown they stay shown on the
+	// next cards too, until hidden again.
+	const answers = $state({ visible: false });
+</script>
+
 <script lang="ts">
 	import { onDestroy } from 'svelte';
 	import type { StoryCardData } from '$lib/types';
@@ -60,8 +66,6 @@
 			card.story.facts.filter((f) => f.key !== 'character' && f.emoji).map((f) => f.emoji as string)
 		)
 	]);
-
-	let showAnswers = $state(false);
 
 	/** Keeps a tap on a card control from starting a swipe. */
 	function stopSwipe(event: PointerEvent) {
@@ -135,13 +139,13 @@
 			</p>
 			<button
 				type="button"
-				onclick={() => (showAnswers = !showAnswers)}
+				onclick={() => (answers.visible = !answers.visible)}
 				onpointerdown={stopSwipe}
 				onpointerup={stopSwipe}
-				aria-pressed={showAnswers}
+				aria-pressed={answers.visible}
 				class="flex shrink-0 items-center gap-1.5 rounded-full bg-[var(--card-accent)]/45 px-3 py-1 font-display text-xs font-bold transition hover:bg-[var(--card-accent)]/70 active:scale-95 dark:bg-[var(--card-accent-dark)]/45 dark:hover:bg-[var(--card-accent-dark)]/70"
 			>
-				{#if showAnswers}
+				{#if answers.visible}
 					<EyeOff class="h-3.5 w-3.5" strokeWidth={2.5} />
 					{t('answersHide')}
 				{:else}
@@ -156,7 +160,7 @@
 					<span class="font-display font-bold opacity-60">{i + 1}.</span>
 					<span>
 						{question.text}
-						{#if showAnswers}
+						{#if answers.visible}
 							<span class="ml-1">{question.answer}</span>
 						{/if}
 					</span>
