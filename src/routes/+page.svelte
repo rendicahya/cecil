@@ -4,7 +4,7 @@
 	import FullscreenToggle from '$lib/components/FullscreenToggle.svelte';
 	import DifficultySelector from '$lib/components/DifficultySelector.svelte';
 	import LanguageSelector from '$lib/components/LanguageSelector.svelte';
-	import NamesSettings from '$lib/components/NamesSettings.svelte';
+	import SettingsLink from '$lib/components/SettingsLink.svelte';
 	import { t } from '$lib/i18n';
 </script>
 
@@ -30,7 +30,7 @@
 			<div class="flex flex-wrap items-center gap-2">
 				<LanguageSelector />
 				<DifficultySelector />
-				<NamesSettings />
+				<SettingsLink />
 				<FullscreenToggle />
 				<ThemeToggle />
 			</div>

@@ -1,7 +1,7 @@
 import type {
+	AnswerKind,
 	Difficulty,
 	Language,
-	QuestionKind,
 	QuestionOption,
 	StoryFact,
 	StoryFactKey,
@@ -133,30 +133,56 @@ function pickDistractors(
 	return shuffle([...pool]).slice(0, count);
 }
 
-function pickKind(
+/** How often each kind comes up when every kind is possible for a fact. */
+const ANSWER_KIND_WEIGHTS: Record<AnswerKind, number> = { choice: 0.3, yesno: 0.35, open: 0.35 };
+
+const ALL_ANSWER_KINDS = Object.keys(ANSWER_KIND_WEIGHTS) as AnswerKind[];
+
+/**
+ * The kinds a question about `key` can take, given which kinds are switched
+ * on. The main character's name may be a custom one while the other options
+ * would all be built-in names, so it is never multiple choice. Time has no
+ * yes/no phrasing. Multiple choice takes the most room, so it is capped per
+ * card.
+ */
+function possibleKinds(
 	key: StoryFactKey,
 	language: Language,
-	choicesLeft: number,
-	canChoose: boolean
-): QuestionKind {
-	const roll = Math.random();
-	if (canChoose && choicesLeft > 0 && roll < 0.3) return 'choice';
-	if (YES_NO_BUILDERS[language][key] && roll < 0.65) return 'yesno';
-	return 'open';
+	allowed: readonly AnswerKind[],
+	choicesLeft: number
+): AnswerKind[] {
+	return allowed.filter((kind) => {
+		if (kind === 'choice') return key !== 'character' && choicesLeft > 0;
+		if (kind === 'yesno') return Boolean(YES_NO_BUILDERS[language][key]);
+		return true;
+	});
+}
+
+function pickKind(kinds: AnswerKind[]): AnswerKind {
+	const total = kinds.reduce((sum, k) => sum + ANSWER_KIND_WEIGHTS[k], 0);
+	let roll = Math.random() * total;
+	for (const kind of kinds) {
+		roll -= ANSWER_KIND_WEIGHTS[kind];
+		if (roll < 0) return kind;
+	}
+	return kinds[kinds.length - 1];
 }
 
 /**
  * Builds questions strictly from the facts that actually appear in a
  * generated story. No fact, no question — the question set changes with
  * whatever the story happened to mention. Each question is open, yes/no or
- * multiple choice, picked at random.
+ * multiple choice, picked at random among the kinds in `allowed`; a fact
+ * that can't be asked in any allowed kind is skipped.
  */
 export function generateQuestions(
 	facts: StoryFact[],
 	difficulty: Difficulty = 'medium',
 	language: Language = 'id',
-	extras: StoryExtraQuestion[] = []
+	extras: StoryExtraQuestion[] = [],
+	allowed: readonly AnswerKind[] = ALL_ANSWER_KINDS
 ): StoryQuestion[] {
+	const allowedKinds = allowed.length > 0 ? allowed : ALL_ANSWER_KINDS;
 	// Ready-made questions (sums, puzzles) are always asked and take slots first.
 	const maxQuestions = MAX_QUESTIONS_BY_DIFFICULTY[difficulty] - extras.length;
 	const valueByKey = new Map(facts.map((f) => [f.key, f.value]));
@@ -166,27 +192,30 @@ export function generateQuestions(
 
 	const characterFact = facts.find((f) => f.key === 'character');
 	const otherKeys = shuffle(facts.filter((f) => f.key !== 'character').map((f) => f.key));
+	const candidateKeys: StoryFactKey[] = characterFact ? ['character', ...otherKeys] : otherKeys;
 
-	const chosenKeys: StoryFactKey[] = characterFact ? ['character'] : [];
-	for (const key of otherKeys) {
-		if (chosenKeys.length >= maxQuestions) break;
-		chosenKeys.push(key);
+	// With multiple choice the only kind on, the card holds one more of them
+	// in place of the shorter questions it would otherwise have.
+	const onlyChoice = allowedKinds.length === 1 && allowedKinds[0] === 'choice';
+	let choicesLeft = MAX_CHOICE_BY_DIFFICULTY[difficulty] + (onlyChoice ? 1 : 0);
+	const chosen: { key: StoryFactKey; kind: AnswerKind }[] = [];
+	for (const key of candidateKeys) {
+		if (chosen.length >= maxQuestions) break;
+		const kinds = possibleKinds(key, language, allowedKinds, choicesLeft);
+		if (kinds.length === 0) continue;
+		const kind = pickKind(kinds);
+		if (kind === 'choice') choicesLeft--;
+		chosen.push({ key, kind });
 	}
+	const nameAsked = chosen[0]?.key === 'character';
 
-	let choicesLeft = MAX_CHOICE_BY_DIFFICULTY[difficulty];
-
-	const questions = chosenKeys.map((key): StoryQuestion => {
+	const questions = chosen.map(({ key, kind }): StoryQuestion => {
 		const value = valueByKey.get(key) ?? '';
 		const base = { id: createId(), emoji: emojiByKey.get(key) };
-
-		// The main character's name may be a custom one, and the other options
-		// would all be built-in names, so it stays open or yes/no.
-		const kind = pickKind(key, language, choicesLeft, key !== 'character');
 
 		if (kind === 'choice') {
 			const distractors = pickDistractors(key, CHOICE_DISTRACTORS, language, storyValues);
 			if (distractors.length === CHOICE_DISTRACTORS) {
-				choicesLeft--;
 				const emoji = EMOJI[language];
 				const options: QuestionOption[] = shuffle([value, ...distractors]).map((text) => ({
 					text,
@@ -224,11 +253,7 @@ export function generateQuestions(
 	});
 
 	// Right after the name question, while the story's details are still fresh.
-	questions.splice(
-		characterFact ? 1 : 0,
-		0,
-		...extras.map((extra) => ({ id: createId(), ...extra }))
-	);
+	questions.splice(nameAsked ? 1 : 0, 0, ...extras.map((extra) => ({ id: createId(), ...extra })));
 	return questions;
 }
 

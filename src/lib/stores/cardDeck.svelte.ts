@@ -1,4 +1,11 @@
-import type { CardColorName, Difficulty, Language, StoryCardData } from '../types';
+import type {
+	AnswerKind,
+	CardColorName,
+	Difficulty,
+	Language,
+	StoryCardData,
+	StoryKind
+} from '../types';
 import { generateStory } from '../stories/generator';
 import { generateQuestions } from '../questions/generator';
 import { pickNextColor } from '../palette';
@@ -7,19 +14,35 @@ import { createId } from '../utils/random';
 /** How many upcoming cards stay pre-generated (buffered) ahead of the current one. */
 const BUFFER_AHEAD = 3;
 
+/** Which kinds of cards and questions the parent has switched on. */
+export interface DeckKinds {
+	stories: readonly StoryKind[];
+	answers: readonly AnswerKind[];
+}
+
+const ALL_KINDS: DeckKinds = {
+	stories: ['story', 'math', 'logic', 'listen'],
+	answers: ['open', 'yesno', 'choice']
+};
+
+function sameList<T>(a: readonly T[], b: readonly T[]): boolean {
+	return a.length === b.length && a.every((v, i) => v === b[i]);
+}
+
 function createCard(
 	previousColor: CardColorName | null,
 	difficulty: Difficulty,
 	language: Language,
 	names: readonly string[],
-	mixBuiltIn: boolean
+	mixBuiltIn: boolean,
+	kinds: DeckKinds
 ): StoryCardData {
-	const story = generateStory(difficulty, language, names, mixBuiltIn);
+	const story = generateStory(difficulty, language, names, mixBuiltIn, kinds.stories);
 	return {
 		id: createId(),
 		color: pickNextColor(previousColor),
 		story,
-		questions: generateQuestions(story.facts, difficulty, language, story.extras)
+		questions: generateQuestions(story.facts, difficulty, language, story.extras, kinds.answers)
 	};
 }
 
@@ -35,17 +58,20 @@ export class CardDeck {
 	private language: Language;
 	private names: readonly string[];
 	private mixBuiltIn: boolean;
+	private kinds: DeckKinds;
 
 	constructor(
 		difficulty: Difficulty = 'medium',
 		language: Language = 'id',
 		names: readonly string[] = [],
-		mixBuiltIn = false
+		mixBuiltIn = false,
+		kinds: DeckKinds = ALL_KINDS
 	) {
 		this.difficulty = difficulty;
 		this.language = language;
 		this.names = [...names];
 		this.mixBuiltIn = mixBuiltIn;
+		this.kinds = { stories: [...kinds.stories], answers: [...kinds.answers] };
 		this.fillBuffer();
 	}
 
@@ -54,11 +80,21 @@ export class CardDeck {
 	 * story being read isn't yanked away.
 	 */
 	setNames(names: readonly string[], mixBuiltIn = false) {
-		const sameNames =
-			names.length === this.names.length && names.every((n, i) => n === this.names[i]);
-		if (sameNames && mixBuiltIn === this.mixBuiltIn) return;
+		if (sameList(names, this.names) && mixBuiltIn === this.mixBuiltIn) return;
 		this.names = [...names];
 		this.mixBuiltIn = mixBuiltIn;
+		this.regenerateAhead();
+	}
+
+	/** Like names, new kinds only affect the cards ahead of the one on screen. */
+	setKinds(kinds: DeckKinds) {
+		if (sameList(kinds.stories, this.kinds.stories) && sameList(kinds.answers, this.kinds.answers))
+			return;
+		this.kinds = { stories: [...kinds.stories], answers: [...kinds.answers] };
+		this.regenerateAhead();
+	}
+
+	private regenerateAhead() {
 		this.cards = this.cards.slice(0, this.index + 1);
 		this.fillBuffer();
 	}
@@ -109,7 +145,14 @@ export class CardDeck {
 		while (this.cards.length - this.index < BUFFER_AHEAD) {
 			const previousColor = this.cards.at(-1)?.color ?? null;
 			this.cards.push(
-				createCard(previousColor, this.difficulty, this.language, this.names, this.mixBuiltIn)
+				createCard(
+					previousColor,
+					this.difficulty,
+					this.language,
+					this.names,
+					this.mixBuiltIn,
+					this.kinds
+				)
 			);
 		}
 	}

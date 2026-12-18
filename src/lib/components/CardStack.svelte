@@ -1,9 +1,19 @@
+<script lang="ts" module>
+	import { CardDeck } from '$lib/stores/cardDeck.svelte';
+
+	/**
+	 * One deck for the whole visit, so opening the settings page and coming
+	 * back keeps the card being read and the ones already seen.
+	 */
+	let sharedDeck: CardDeck | null = null;
+</script>
+
 <script lang="ts">
 	import { browser } from '$app/environment';
-	import { CardDeck } from '$lib/stores/cardDeck.svelte';
 	import { difficultyStore } from '$lib/stores/difficulty.svelte';
 	import { languageStore } from '$lib/stores/language.svelte';
 	import { namesStore } from '$lib/stores/names.svelte';
+	import { settingsStore } from '$lib/stores/settings.svelte';
 	import { t } from '$lib/i18n';
 	import type { StoryCardData } from '$lib/types';
 	import StoryCard from './StoryCard.svelte';
@@ -11,16 +21,16 @@
 
 	// Story/question generation must only happen in the browser, so the deck
 	// is created on the client, never during prerendering.
-	let deck: CardDeck | null = $state(
-		browser
-			? new CardDeck(
-					difficultyStore.current,
-					languageStore.current,
-					namesStore.list,
-					namesStore.mixBuiltIn
-				)
-			: null
-	);
+	if (browser && !sharedDeck) {
+		sharedDeck = new CardDeck(
+			difficultyStore.current,
+			languageStore.current,
+			namesStore.list,
+			namesStore.mixBuiltIn,
+			{ stories: settingsStore.storyKinds, answers: settingsStore.answerKinds }
+		);
+	}
+	const deck = sharedDeck;
 
 	// Switching difficulty or language reshapes the stories/questions ahead, so the deck resets.
 	$effect(() => {
@@ -31,6 +41,12 @@
 	});
 	$effect(() => {
 		deck?.setNames([...namesStore.list], namesStore.mixBuiltIn);
+	});
+	$effect(() => {
+		deck?.setKinds({
+			stories: [...settingsStore.storyKinds],
+			answers: [...settingsStore.answerKinds]
+		});
 	});
 
 	const SWIPE_DISTANCE_THRESHOLD = 110;

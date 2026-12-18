@@ -1,4 +1,4 @@
-import type { Difficulty, GeneratedStory, Language } from '../types';
+import type { Difficulty, GeneratedStory, Language, StoryKind } from '../types';
 import { generateListenStory } from './listen';
 import { generateLogicStory } from './logic';
 import { generateMathStory } from './math';
@@ -11,14 +11,31 @@ const EMOJI_BY_LANGUAGE: Record<Language, Record<string, string>> = {
 	en: EN_EMOJI
 };
 
-/** About one card in four is a story with numbers and a sum to work out. */
-const MATH_SHARE = 0.25;
+/**
+ * How often each kind of card comes up with every kind switched on: about
+ * one in four has a sum, one in five a logic puzzle, one in seven is a
+ * "clap when you hear …" game, the rest are plain stories. Switched-off
+ * kinds drop out and the rest share their turns in the same proportions.
+ */
+const STORY_KIND_WEIGHTS: Record<StoryKind, number> = {
+	story: 0.4,
+	math: 0.25,
+	logic: 0.2,
+	listen: 0.15
+};
 
-/** About one card in five is a small logic puzzle. */
-const LOGIC_SHARE = 0.2;
+const ALL_STORY_KINDS = Object.keys(STORY_KIND_WEIGHTS) as StoryKind[];
 
-/** About one card in seven is a "clap when you hear …" listening game. */
-const LISTEN_SHARE = 0.15;
+function pickStoryKind(kinds: readonly StoryKind[]): StoryKind {
+	const usable = kinds.length > 0 ? kinds : ALL_STORY_KINDS;
+	const total = usable.reduce((sum, k) => sum + STORY_KIND_WEIGHTS[k], 0);
+	let roll = Math.random() * total;
+	for (const kind of usable) {
+		roll -= STORY_KIND_WEIGHTS[kind];
+		if (roll < 0) return kind;
+	}
+	return usable[usable.length - 1];
+}
 
 /** Shown next to the main character, whose name may be a custom one. */
 const CHARACTER_EMOJI = '🧒';
@@ -39,22 +56,24 @@ function characterPool(names: readonly string[], mixBuiltIn: boolean): readonly 
 /**
  * Generates a brand new short story. Pure function, no external calls.
  * `names` replaces the built-in character names when it isn't empty. With
- * `mixBuiltIn`, about half the stories use a built-in name instead.
+ * `mixBuiltIn`, about half the stories use a built-in name instead. Only
+ * kinds listed in `kinds` are picked.
  */
 export function generateStory(
 	difficulty: Difficulty = 'medium',
 	language: Language = 'id',
 	names: readonly string[] = [],
-	mixBuiltIn = false
+	mixBuiltIn = false,
+	kinds: readonly StoryKind[] = ALL_STORY_KINDS
 ): GeneratedStory {
 	const pool = characterPool(names, mixBuiltIn);
-	const roll = Math.random();
+	const kind = pickStoryKind(kinds);
 	const story =
-		roll < MATH_SHARE
+		kind === 'math'
 			? generateMathStory(difficulty, language, pool)
-			: roll < MATH_SHARE + LOGIC_SHARE
+			: kind === 'logic'
 				? generateLogicStory(difficulty, language, pool)
-				: roll < MATH_SHARE + LOGIC_SHARE + LISTEN_SHARE
+				: kind === 'listen'
 					? generateListenStory(difficulty, language, pool)
 					: pickStoryTemplate(difficulty, language)(pool);
 	const emoji = EMOJI_BY_LANGUAGE[language];

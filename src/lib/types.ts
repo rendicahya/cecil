@@ -44,6 +44,12 @@ export interface GeneratedStory {
  */
 export type QuestionKind = 'open' | 'yesno' | 'choice' | 'math' | 'logic' | 'listen';
 
+/** The question kinds asked about a story's facts, which the parent can switch on or off. */
+export type AnswerKind = 'open' | 'yesno' | 'choice';
+
+/** story: a plain story; math: with a sum; logic: a small puzzle; listen: "clap when you hear …". */
+export type StoryKind = 'story' | 'math' | 'logic' | 'listen';
+
 export interface QuestionOption {
 	text: string;
 	emoji?: string;
