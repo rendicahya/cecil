@@ -177,10 +177,13 @@ export function generateMathStory(
 	return {
 		text: sentences.join(' '),
 		facts,
-		math: {
-			question: QUESTION[language](character, thing),
-			answer: `${count(result, thing)} (${equation(start, steps, result)})`,
-			emoji: thing.emoji
-		}
+		extras: [
+			{
+				kind: 'math',
+				text: QUESTION[language](character, thing),
+				answer: `${count(result, thing)} (${equation(start, steps, result)})`,
+				emoji: thing.emoji
+			}
+		]
 	};
 }

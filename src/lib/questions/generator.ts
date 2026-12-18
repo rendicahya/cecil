@@ -5,7 +5,7 @@ import type {
 	QuestionOption,
 	StoryFact,
 	StoryFactKey,
-	StoryMath,
+	StoryExtraQuestion,
 	StoryQuestion
 } from '../types';
 import * as idWords from '../stories/wordbank';
@@ -155,10 +155,10 @@ export function generateQuestions(
 	facts: StoryFact[],
 	difficulty: Difficulty = 'medium',
 	language: Language = 'id',
-	math?: StoryMath
+	extras: StoryExtraQuestion[] = []
 ): StoryQuestion[] {
-	// The sum, when the story has one, always gets asked and takes one slot.
-	const maxQuestions = MAX_QUESTIONS_BY_DIFFICULTY[difficulty] - (math ? 1 : 0);
+	// Ready-made questions (sums, puzzles) are always asked and take slots first.
+	const maxQuestions = MAX_QUESTIONS_BY_DIFFICULTY[difficulty] - extras.length;
 	const valueByKey = new Map(facts.map((f) => [f.key, f.value]));
 	const get = (key: StoryFactKey) => valueByKey.get(key);
 	const storyValues = new Set(facts.map((f) => f.value.toLowerCase()));
@@ -223,16 +223,12 @@ export function generateQuestions(
 		};
 	});
 
-	if (math) {
-		// Right after the name question, while the numbers are still fresh.
-		questions.splice(characterFact ? 1 : 0, 0, {
-			id: createId(),
-			kind: 'math',
-			text: math.question,
-			answer: math.answer,
-			emoji: math.emoji
-		});
-	}
+	// Right after the name question, while the story's details are still fresh.
+	questions.splice(
+		characterFact ? 1 : 0,
+		0,
+		...extras.map((extra) => ({ id: createId(), ...extra }))
+	);
 	return questions;
 }
 
