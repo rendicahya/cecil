@@ -14,7 +14,7 @@ const QUESTION_BUILDERS: Record<Language, Record<StoryFactKey, QuestionBuilder>>
 		character: () => 'Siapa nama anak dalam cerita ini?',
 		companion: (get) => `Siapa yang bersama ${get('character')} dalam cerita ini?`,
 		destination: (get) => `Ke mana ${get('character')} pergi?`,
-		transport: (get) => `${get('character')} pergi menggunakan apa?`,
+		transport: (get) => `${get('character')} pergi naik apa?`,
 		item: (get) => `Apa yang dibawa ${get('character')}?`,
 		activity: (get) => `Apa yang dilakukan ${get('character')} di sana?`,
 		reason: (get) => `Mengapa ${get('character')} pergi ke ${get('destination') ?? 'sana'}?`,

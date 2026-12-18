@@ -115,7 +115,7 @@ const TIME_EMOJI: Record<string, string> = {
 	'Sore hari yang sejuk': '🍃',
 	'Setelah hujan reda': '🌈',
 	'Saat matahari mulai terbenam': '🌇',
-	'Di hari Minggu': '📅',
+	'Pada hari Minggu': '📅',
 	'Ketika liburan tiba': '🧳'
 };
 
