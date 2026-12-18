@@ -115,7 +115,7 @@
 		</select>
 	{/if}
 
-	<div class="flex flex-auto shrink-0 flex-col items-center justify-center gap-2 sm:gap-3">
+	<div class="flex min-h-0 flex-1 flex-col items-center justify-center gap-2 sm:gap-3">
 		{#if storyEmoji.length > 0}
 			<p class="shrink-0 text-2xl tracking-widest sm:text-3xl" aria-hidden="true">
 				{storyEmoji.join(' ')}
@@ -127,9 +127,7 @@
 	</div>
 
 	<div class="my-3 h-px w-full shrink-0 bg-[var(--card-text)]/15 sm:my-4"></div>
-
-	<!-- Shrinks and scrolls when shown answers make it taller than the card; touch-pan-y lets it scroll on touch even though the card itself swallows touch gestures for swiping. -->
-	<section class="min-h-0 touch-pan-y overflow-y-auto">
+	<section class="shrink-0">
 		<div class="mb-2 flex items-center gap-2">
 			<CircleHelp class="h-4 w-4 opacity-70" />
 			<p class="flex-1 font-display text-xs font-extrabold tracking-[0.16em] uppercase opacity-70">

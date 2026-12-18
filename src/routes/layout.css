@@ -12,10 +12,12 @@ body {
 	height: 100%;
 }
 
-/* Follow the in-app theme toggle, not the system setting, for native UI
-   (scrollbars, form controls, dialog backdrop). */
+/* The root must always declare dark support: Chromium browsers (Chrome's
+   auto dark mode, Brave's night mode) force their own dark rendering on any
+   page whose root color-scheme is only "light", which made the light theme
+   impossible to reach on phones. */
 html {
-	color-scheme: light;
+	color-scheme: light dark;
 }
 
 html.dark {
