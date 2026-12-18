@@ -12,7 +12,14 @@
 	// Story/question generation must only happen in the browser, so the deck
 	// is created on the client, never during prerendering.
 	let deck: CardDeck | null = $state(
-		browser ? new CardDeck(difficultyStore.current, languageStore.current, namesStore.list) : null
+		browser
+			? new CardDeck(
+					difficultyStore.current,
+					languageStore.current,
+					namesStore.list,
+					namesStore.mixBuiltIn
+				)
+			: null
 	);
 
 	// Switching difficulty or language reshapes the stories/questions ahead, so the deck resets.
@@ -23,7 +30,7 @@
 		deck?.setLanguage(languageStore.current);
 	});
 	$effect(() => {
-		deck?.setNames([...namesStore.list]);
+		deck?.setNames([...namesStore.list], namesStore.mixBuiltIn);
 	});
 
 	const SWIPE_DISTANCE_THRESHOLD = 110;

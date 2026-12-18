@@ -36,6 +36,7 @@ const STRINGS = {
 		namesRemove: 'Hapus',
 		namesEmpty: 'Belum ada nama. Cerita memakai nama bawaan.',
 		namesFull: 'Daftar nama sudah penuh.',
+		namesMix: 'Sesekali pakai nama lain secara acak juga',
 		close: 'Tutup',
 		updateAvailable: 'Versi baru Cecil tersedia.',
 		updateReload: 'Muat ulang'
@@ -74,6 +75,7 @@ const STRINGS = {
 		namesRemove: 'Remove',
 		namesEmpty: 'No names yet. Stories use the built-in names.',
 		namesFull: 'The name list is full.',
+		namesMix: 'Also use other names at random now and then',
 		close: 'Close',
 		updateAvailable: 'A new version of Cecil is available.',
 		updateReload: 'Reload'

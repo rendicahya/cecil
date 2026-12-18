@@ -105,6 +105,15 @@
 					</li>
 				{/each}
 			</ul>
+			<label class="mt-4 flex cursor-pointer items-start gap-2.5 text-sm">
+				<input
+					type="checkbox"
+					checked={namesStore.mixBuiltIn}
+					onchange={(e) => namesStore.setMixBuiltIn(e.currentTarget.checked)}
+					class="mt-0.5 h-4 w-4 shrink-0 accent-amber-500"
+				/>
+				<span>{t('namesMix')}</span>
+			</label>
 		{/if}
 	</div>
 </dialog>

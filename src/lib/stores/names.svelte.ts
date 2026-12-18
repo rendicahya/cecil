@@ -1,6 +1,7 @@
 import { browser } from '$app/environment';
 
 const STORAGE_KEY = 'cecil-names';
+const MIX_STORAGE_KEY = 'cecil-names-mix';
 export const MAX_NAMES = 20;
 export const MAX_NAME_LENGTH = 20;
 
@@ -23,6 +24,13 @@ function readInitialNames(): string[] {
  */
 class NamesStore {
 	list = $state<string[]>(readInitialNames());
+	/** Also use the built-in names now and then, alongside the custom ones. */
+	mixBuiltIn = $state(browser && localStorage.getItem(MIX_STORAGE_KEY) === '1');
+
+	setMixBuiltIn(value: boolean) {
+		this.mixBuiltIn = value;
+		if (browser) localStorage.setItem(MIX_STORAGE_KEY, value ? '1' : '0');
+	}
 
 	/** Returns false when the name is empty, a duplicate, or the list is full. */
 	add(raw: string): boolean {
