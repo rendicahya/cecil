@@ -29,6 +29,9 @@ class ThemeStore {
 	private syncDom() {
 		if (!browser) return;
 		document.documentElement.classList.toggle('dark', this.current === 'dark');
+		document
+			.querySelector('meta[name="theme-color"]')
+			?.setAttribute('content', this.current === 'dark' ? '#241f2e' : '#FFF3B0');
 		localStorage.setItem(STORAGE_KEY, this.current);
 	}
 }

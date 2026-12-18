@@ -27,7 +27,6 @@ const STRINGS = {
 		voiceSelectLabel: 'Pilih suara',
 		answersShow: 'Lihat jawaban',
 		answersHide: 'Sembunyikan jawaban',
-		answersTitle: 'Jawaban',
 		namesButton: 'Nama di cerita',
 		namesTitle: 'Nama di cerita',
 		namesHint:
@@ -66,7 +65,6 @@ const STRINGS = {
 		voiceSelectLabel: 'Choose voice',
 		answersShow: 'Show answers',
 		answersHide: 'Hide answers',
-		answersTitle: 'Answers',
 		namesButton: 'Names in the stories',
 		namesTitle: 'Names in the stories',
 		namesHint:

@@ -10,7 +10,7 @@
 	import Volume2 from '@lucide/svelte/icons/volume-2';
 	import VolumeX from '@lucide/svelte/icons/volume-x';
 	import Eye from '@lucide/svelte/icons/eye';
-	import X from '@lucide/svelte/icons/x';
+	import EyeOff from '@lucide/svelte/icons/eye-off';
 
 	let { card }: { card: StoryCardData } = $props();
 	const palette = $derived(getPaletteEntry(card.color));
@@ -115,7 +115,7 @@
 		</select>
 	{/if}
 
-	<div class="flex min-h-0 flex-1 flex-col items-center justify-center gap-2 sm:gap-3">
+	<div class="flex flex-auto shrink-0 flex-col items-center justify-center gap-2 sm:gap-3">
 		{#if storyEmoji.length > 0}
 			<p class="shrink-0 text-2xl tracking-widest sm:text-3xl" aria-hidden="true">
 				{storyEmoji.join(' ')}
@@ -128,7 +128,8 @@
 
 	<div class="my-3 h-px w-full shrink-0 bg-[var(--card-text)]/15 sm:my-4"></div>
 
-	<section class="shrink-0">
+	<!-- Shrinks and scrolls when shown answers make it taller than the card; touch-pan-y lets it scroll on touch even though the card itself swallows touch gestures for swiping. -->
+	<section class="min-h-0 touch-pan-y overflow-y-auto">
 		<div class="mb-2 flex items-center gap-2">
 			<CircleHelp class="h-4 w-4 opacity-70" />
 			<p class="flex-1 font-display text-xs font-extrabold tracking-[0.16em] uppercase opacity-70">
@@ -136,64 +137,38 @@
 			</p>
 			<button
 				type="button"
-				onclick={() => (showAnswers = true)}
+				onclick={() => (showAnswers = !showAnswers)}
 				onpointerdown={stopSwipe}
 				onpointerup={stopSwipe}
+				aria-pressed={showAnswers}
 				class="flex shrink-0 items-center gap-1.5 rounded-full bg-[var(--card-accent)]/45 px-3 py-1 font-display text-xs font-bold transition hover:bg-[var(--card-accent)]/70 active:scale-95 dark:bg-[var(--card-accent-dark)]/45 dark:hover:bg-[var(--card-accent-dark)]/70"
 			>
-				<Eye class="h-3.5 w-3.5" strokeWidth={2.5} />
-				{t('answersShow')}
+				{#if showAnswers}
+					<EyeOff class="h-3.5 w-3.5" strokeWidth={2.5} />
+					{t('answersHide')}
+				{:else}
+					<Eye class="h-3.5 w-3.5" strokeWidth={2.5} />
+					{t('answersShow')}
+				{/if}
 			</button>
 		</div>
 		<ol class="space-y-1.5">
 			{#each card.questions as question, i (question.id)}
 				<li class="flex gap-2 text-sm leading-snug sm:text-base">
 					<span class="font-display font-bold opacity-60">{i + 1}.</span>
-					<span>{question.text}</span>
+					<span>
+						{question.text}
+						{#if showAnswers}
+							<span
+								class="ml-1 inline-block rounded-full bg-[var(--card-accent)]/45 px-2 font-display font-bold dark:bg-[var(--card-accent-dark)]/45"
+							>
+								{#if question.emoji}<span aria-hidden="true">{question.emoji}</span>{/if}
+								{question.answer}
+							</span>
+						{/if}
+					</span>
 				</li>
 			{/each}
 		</ol>
 	</section>
-	{#if showAnswers}
-		<!-- Its own scroll container, so it scrolls on touch even though the card itself swallows touch gestures for swiping. -->
-		<div
-			class="absolute inset-0 z-10 flex touch-pan-y flex-col overflow-y-auto rounded-[28px] bg-[var(--card-bg)] p-5 sm:p-7 dark:bg-[var(--card-bg-dark)]"
-			onpointerdown={stopSwipe}
-			onpointerup={stopSwipe}
-			role="region"
-			aria-label={t('answersTitle')}
-		>
-			<div class="mb-4 flex shrink-0 items-center gap-2">
-				<Eye class="h-4 w-4 opacity-70" />
-				<p
-					class="flex-1 font-display text-xs font-extrabold tracking-[0.16em] uppercase opacity-70"
-				>
-					{t('answersTitle')}
-				</p>
-				<button
-					type="button"
-					onclick={() => (showAnswers = false)}
-					class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--card-accent)]/45 transition hover:bg-[var(--card-accent)]/70 active:scale-95 dark:bg-[var(--card-accent-dark)]/45 dark:hover:bg-[var(--card-accent-dark)]/70"
-					aria-label={t('answersHide')}
-					title={t('answersHide')}
-				>
-					<X class="h-4 w-4" strokeWidth={2.25} />
-				</button>
-			</div>
-			<ol class="space-y-3">
-				{#each card.questions as question, i (question.id)}
-					<li class="flex gap-2 leading-snug">
-						<span class="font-display font-bold opacity-60">{i + 1}.</span>
-						<div class="min-w-0">
-							<p class="text-sm opacity-75">{question.text}</p>
-							<p class="mt-0.5 font-display text-lg font-bold sm:text-xl">
-								{#if question.emoji}<span aria-hidden="true">{question.emoji}</span>{/if}
-								{question.answer}
-							</p>
-						</div>
-					</li>
-				{/each}
-			</ol>
-		</div>
-	{/if}
 </article>

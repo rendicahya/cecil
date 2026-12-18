@@ -12,6 +12,16 @@ body {
 	height: 100%;
 }
 
+/* Follow the in-app theme toggle, not the system setting, for native UI
+   (scrollbars, form controls, dialog backdrop). */
+html {
+	color-scheme: light;
+}
+
+html.dark {
+	color-scheme: dark;
+}
+
 body {
 	overscroll-behavior: none;
 	-webkit-tap-highlight-color: transparent;
