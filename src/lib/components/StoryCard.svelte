@@ -74,7 +74,7 @@
 </script>
 
 <article
-	class="relative flex h-full w-full flex-col overflow-hidden rounded-[28px] border border-black/5 bg-[var(--card-bg)] p-5 text-[var(--card-text)] shadow-[0_20px_45px_-14px_rgba(0,0,0,0.3)] sm:p-7 dark:border-white/10 dark:bg-[var(--card-bg-dark)] dark:text-[var(--card-text-dark)]"
+	class="relative flex h-full w-full flex-col overflow-hidden rounded-[28px] border border-black/5 bg-[var(--card-bg)] bg-[linear-gradient(150deg,var(--card-bg)_35%,color-mix(in_srgb,var(--card-accent)_40%,var(--card-bg))_100%)] p-5 text-[var(--card-text)] shadow-[0_20px_45px_-14px_rgba(0,0,0,0.3)] sm:p-7 dark:border-white/10 dark:bg-[var(--card-bg-dark)] dark:bg-[linear-gradient(150deg,var(--card-bg-dark)_35%,color-mix(in_srgb,var(--card-accent-dark)_30%,var(--card-bg-dark))_100%)] dark:text-[var(--card-text-dark)]"
 	style="--card-bg: {palette.bg}; --card-bg-dark: {palette.bgDark}; --card-text: {palette.text}; --card-text-dark: {palette.textDark}; --card-accent: {palette.accent}; --card-accent-dark: {palette.accentDark};"
 >
 	<header class="mb-3 flex shrink-0 items-center gap-2 sm:mb-4">
