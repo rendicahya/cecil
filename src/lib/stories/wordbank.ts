@@ -47,7 +47,15 @@ const DESTINATION_EMOJI: Record<string, string> = {
 	danau: '🏞️',
 	'pasar malam': '🎡',
 	'rumah bibi': '🏘️',
-	'lapangan desa': '⚽'
+	'lapangan desa': '⚽',
+	'rumah sepupu': '🏠',
+	'toko kue': '🧁',
+	'kebun teh': '🍵',
+	'air terjun': '💦',
+	museum: '🏛️',
+	'kolam renang': '🏊',
+	'bukit kecil': '⛰️',
+	'toko buku': '📕'
 };
 
 const TRANSPORT_EMOJI: Record<string, string> = {
@@ -59,7 +67,12 @@ const TRANSPORT_EMOJI: Record<string, string> = {
 	bus: '🚌',
 	'sepeda motor': '🏍️',
 	delman: '🐴',
-	'sepeda roda tiga': '🛴'
+	'sepeda roda tiga': '🛴',
+	angkot: '🚐',
+	kapal: '🚢',
+	'kereta gantung': '🚡',
+	taksi: '🚕',
+	'mobil bak terbuka': '🛻'
 };
 
 const ITEM_EMOJI: Record<string, string> = {
@@ -72,7 +85,21 @@ const ITEM_EMOJI: Record<string, string> = {
 	'boneka kesayangannya': '🧸',
 	'topi jerami': '👒',
 	'kotak pensil warna-warni': '✏️',
-	'sekantong permen': '🍬'
+	'sekantong permen': '🍬',
+	'bola sepak baru': '⚽',
+	'botol minum hijau': '🧃',
+	'kotak bekal berisi roti': '🥪',
+	'setandan pisang': '🍌',
+	'kantong berisi jeruk': '🍊',
+	'balon merah': '🎈',
+	'kamera kecil': '📷',
+	'kue cokelat buatan ibu': '🍰',
+	'tas ransel ungu': '🎒',
+	'gitar kecil': '🎸',
+	'semangka besar': '🍉',
+	'mobil-mobilan kayu': '🚙',
+	'buku gambar dan krayon': '🖍️',
+	'termos berisi teh hangat': '🫖'
 };
 
 const COMPANION_EMOJI: Record<string, string> = {
@@ -83,7 +110,13 @@ const COMPANION_EMOJI: Record<string, string> = {
 	kakeknya: '👴',
 	'burung peliharaannya yang bernama Kiki': '🐦',
 	kakaknya: '🧑',
-	'teman sekelasnya': '🎒'
+	'teman sekelasnya': '🎒',
+	neneknya: '👵',
+	ayahnya: '👨',
+	ibunya: '👩',
+	sepupunya: '🧒',
+	'kelinci peliharaannya yang bernama Pipi': '🐰',
+	tetangganya: '🏘️'
 };
 
 const ACTIVITY_EMOJI: Record<string, string> = {
@@ -96,7 +129,17 @@ const ACTIVITY_EMOJI: Record<string, string> = {
 	'memberi makan burung merpati': '🕊️',
 	'membuat kue bersama': '🎂',
 	'menyiram tanaman': '🪴',
-	'bermain ayunan': '🛝'
+	'bermain ayunan': '🛝',
+	'menggambar pemandangan': '🖼️',
+	'bermain petak umpet': '🙈',
+	'bernyanyi bersama': '🎵',
+	'makan bekal bersama': '🍙',
+	'bermain bola': '⚽',
+	'memetik buah jeruk': '🍊',
+	'berfoto bersama': '📸',
+	'melihat kupu-kupu': '🦋',
+	'bermain gelembung sabun': '🫧',
+	'membangun istana pasir': '🏰'
 };
 
 const REASON_EMOJI: Record<string, string> = {
@@ -107,7 +150,13 @@ const REASON_EMOJI: Record<string, string> = {
 	'melihat pertunjukan seni': '🎨',
 	'menikmati liburan sekolah': '☀️',
 	'menjenguk kakek yang sedang sakit': '🤒',
-	'mengikuti acara di desa': '🎊'
+	'mengikuti acara di desa': '🎊',
+	'mengikuti lomba menggambar': '🏆',
+	'membeli buah-buahan segar': '🛒',
+	'bertemu teman lama': '👋',
+	'belajar menanam sayur': '🥬',
+	'melihat bunga yang sedang mekar': '🌸',
+	'mengembalikan buku pinjaman': '📗'
 };
 
 const TIME_EMOJI: Record<string, string> = {
@@ -116,7 +165,12 @@ const TIME_EMOJI: Record<string, string> = {
 	'Setelah hujan reda': '🌈',
 	'Saat matahari mulai terbenam': '🌇',
 	'Pada hari Minggu': '📅',
-	'Ketika liburan tiba': '🧳'
+	'Ketika liburan tiba': '🧳',
+	'Pada hari Rabu': '🗓️',
+	'Pada hari Sabtu pagi': '🌅',
+	'Siang hari yang panas': '☀️',
+	'Saat angin bertiup sepoi-sepoi': '🌬️',
+	'Sepulang sekolah': '🏫'
 };
 
 export const DESTINATIONS = Object.keys(DESTINATION_EMOJI);

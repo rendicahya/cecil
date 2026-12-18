@@ -18,7 +18,15 @@ const DESTINATION_EMOJI: Record<string, string> = {
 	'the lake': '🏞️',
 	'the night market': '🎡',
 	"aunt's house": '🏘️',
-	'the village field': '⚽'
+	'the village field': '⚽',
+	"cousin's house": '🏠',
+	'the bakery': '🧁',
+	'the tea garden': '🍵',
+	'the waterfall': '💦',
+	'the museum': '🏛️',
+	'the swimming pool': '🏊',
+	'the little hill': '⛰️',
+	'the bookstore': '📕'
 };
 
 const TRANSPORT_EMOJI: Record<string, string> = {
@@ -30,7 +38,12 @@ const TRANSPORT_EMOJI: Record<string, string> = {
 	bus: '🚌',
 	motorbike: '🏍️',
 	'horse cart': '🐴',
-	tricycle: '🛴'
+	tricycle: '🛴',
+	minibus: '🚐',
+	ship: '🚢',
+	'cable car': '🚡',
+	taxi: '🚕',
+	'pickup truck': '🛻'
 };
 
 const ITEM_EMOJI: Record<string, string> = {
@@ -43,7 +56,21 @@ const ITEM_EMOJI: Record<string, string> = {
 	'their favorite doll': '🧸',
 	'a straw hat': '👒',
 	'a colorful pencil case': '✏️',
-	'a bag of candy': '🍬'
+	'a bag of candy': '🍬',
+	'a new soccer ball': '⚽',
+	'a green water bottle': '🧃',
+	'a lunchbox of sandwiches': '🥪',
+	'a bunch of bananas': '🍌',
+	'a bag of oranges': '🍊',
+	'a red balloon': '🎈',
+	'a small camera': '📷',
+	"mom's homemade chocolate cake": '🍰',
+	'a purple backpack': '🎒',
+	'a small guitar': '🎸',
+	'a big watermelon': '🍉',
+	'a wooden toy car': '🚙',
+	'a sketchbook and crayons': '🖍️',
+	'a flask of warm tea': '🫖'
 };
 
 const COMPANION_EMOJI: Record<string, string> = {
@@ -54,7 +81,13 @@ const COMPANION_EMOJI: Record<string, string> = {
 	'their grandfather': '👴',
 	'their pet bird named Kiki': '🐦',
 	'their older sibling': '🧑',
-	'their classmate': '🎒'
+	'their classmate': '🎒',
+	'their grandmother': '👵',
+	'their father': '👨',
+	'their mother': '👩',
+	'their cousin': '🧒',
+	'their pet rabbit named Pipi': '🐰',
+	'their neighbor': '🏘️'
 };
 
 const ACTIVITY_EMOJI: Record<string, string> = {
@@ -67,7 +100,17 @@ const ACTIVITY_EMOJI: Record<string, string> = {
 	'fed the pigeons': '🕊️',
 	'baked a cake together': '🎂',
 	'watered the plants': '🪴',
-	'played on the swings': '🛝'
+	'played on the swings': '🛝',
+	'drew the scenery': '🖼️',
+	'played hide-and-seek': '🙈',
+	'sang songs together': '🎵',
+	'ate lunch together': '🍙',
+	'played soccer': '⚽',
+	'picked oranges': '🍊',
+	'took photos together': '📸',
+	'watched the butterflies': '🦋',
+	'blew soap bubbles': '🫧',
+	'built a sandcastle': '🏰'
 };
 
 const REASON_EMOJI: Record<string, string> = {
@@ -78,7 +121,13 @@ const REASON_EMOJI: Record<string, string> = {
 	'watch an art performance': '🎨',
 	'enjoy the school holiday': '☀️',
 	'visit grandpa who was sick': '🤒',
-	'join the village event': '🎊'
+	'join the village event': '🎊',
+	'join a drawing contest': '🏆',
+	'buy fresh fruit': '🛒',
+	'meet an old friend': '👋',
+	'learn to grow vegetables': '🥬',
+	'see the flowers in bloom': '🌸',
+	'return a borrowed book': '📗'
 };
 
 const TIME_EMOJI: Record<string, string> = {
@@ -87,7 +136,12 @@ const TIME_EMOJI: Record<string, string> = {
 	'After the rain stopped': '🌈',
 	'As the sun began to set': '🌇',
 	'On Sunday': '📅',
-	'When the holidays came': '🧳'
+	'When the holidays came': '🧳',
+	'On Wednesday': '🗓️',
+	'On Saturday morning': '🌅',
+	'One hot afternoon': '☀️',
+	'When a gentle breeze blew': '🌬️',
+	'After school': '🏫'
 };
 
 export const DESTINATIONS = Object.keys(DESTINATION_EMOJI);
