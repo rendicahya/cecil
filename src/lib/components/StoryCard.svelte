@@ -159,12 +159,7 @@
 					<span>
 						{question.text}
 						{#if showAnswers}
-							<span
-								class="ml-1 inline-block rounded-full bg-[var(--card-accent)]/45 px-2 font-display font-bold dark:bg-[var(--card-accent-dark)]/45"
-							>
-								{#if question.emoji}<span aria-hidden="true">{question.emoji}</span>{/if}
-								{question.answer}
-							</span>
+							<span class="ml-1">{question.answer}</span>
 						{/if}
 					</span>
 				</li>
