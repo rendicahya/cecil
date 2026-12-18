@@ -20,7 +20,7 @@ export interface StoryFact {
  * answer depend on how the story was put together (a sum, a logic puzzle).
  */
 export interface StoryExtraQuestion {
-	kind: 'math' | 'logic';
+	kind: 'math' | 'logic' | 'listen';
 	text: string;
 	/** For sums, the result with its working, e.g. "7 apel (4 + 3 = 7)". */
 	answer: string;
@@ -32,14 +32,17 @@ export interface GeneratedStory {
 	facts: StoryFact[];
 	/** Questions built by the story itself, asked on top of the fact questions. */
 	extras?: StoryExtraQuestion[];
+	/** For "clap when you hear …" stories: the word the child listens for. */
+	listen?: { word: string; emoji: string };
 }
 
 /**
  * open: answered in the child's own words; yesno: ya/tidak; choice: pick one
  * of the options; math: a simple sum about the numbers in the story; logic:
- * a comparison or elimination puzzle.
+ * a comparison or elimination puzzle; listen: how often a word came up in a
+ * "clap when you hear …" story.
  */
-export type QuestionKind = 'open' | 'yesno' | 'choice' | 'math' | 'logic';
+export type QuestionKind = 'open' | 'yesno' | 'choice' | 'math' | 'logic' | 'listen';
 
 export interface QuestionOption {
 	text: string;

@@ -12,6 +12,7 @@
 	import { languageStore } from '$lib/stores/language.svelte';
 	import { speechStore } from '$lib/stores/speech.svelte';
 	import BookOpenText from '@lucide/svelte/icons/book-open-text';
+	import Ear from '@lucide/svelte/icons/ear';
 	import CircleHelp from '@lucide/svelte/icons/circle-help';
 	import Volume2 from '@lucide/svelte/icons/volume-2';
 	import VolumeX from '@lucide/svelte/icons/volume-x';
@@ -57,7 +58,15 @@
 		return STORY_SIZE_FALLBACK;
 	}
 
-	const storyClass = $derived(storySizeClass(card.story.text));
+	// A listening card also shows the word to listen for above the story, so
+	// its story gets a size of its own, a step smaller.
+	function listenSizeClass(text: string): string {
+		return text.length <= 170 ? 'text-lg sm:text-2xl' : 'text-base sm:text-xl';
+	}
+
+	const storyClass = $derived(
+		card.story.listen ? listenSizeClass(card.story.text) : storySizeClass(card.story.text)
+	);
 
 	// Picture hints for what happens in the story, in story order. The main
 	// character is left out: every story has one, so it adds nothing.
@@ -66,6 +75,21 @@
 			card.story.facts.filter((f) => f.key !== 'character' && f.emoji).map((f) => f.emoji as string)
 		)
 	]);
+
+	const listen = $derived(card.story.listen);
+
+	/**
+	 * The story split around each whole-word use of the word to listen for,
+	 * so those can be marked once answers are shown.
+	 */
+	const storyParts = $derived.by(() => {
+		if (!listen) return [{ text: card.story.text, hit: false }];
+		const pattern = new RegExp(`(?<!\\p{L})(${listen.word})(?!\\p{L})`, 'giu');
+		return card.story.text
+			.split(pattern)
+			.filter((text) => text !== '')
+			.map((text) => ({ text, hit: text.toLowerCase() === listen.word.toLowerCase() }));
+	});
 
 	/** Keeps a tap on a card control from starting a swipe. */
 	function stopSwipe(event: PointerEvent) {
@@ -81,10 +105,14 @@
 		<span
 			class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--card-accent)]/45 dark:bg-[var(--card-accent-dark)]/45"
 		>
-			<BookOpenText class="h-4 w-4" strokeWidth={2.25} />
+			{#if listen}
+				<Ear class="h-4 w-4" strokeWidth={2.25} />
+			{:else}
+				<BookOpenText class="h-4 w-4" strokeWidth={2.25} />
+			{/if}
 		</span>
 		<p class="flex-1 font-display text-xs font-extrabold tracking-[0.2em] uppercase opacity-70">
-			{t('brandTagline')}
+			{listen ? t('listenLabel') : t('brandTagline')}
 		</p>
 		{#if speechStore.supported}
 			<button
@@ -120,13 +148,25 @@
 	{/if}
 
 	<div class="flex min-h-0 flex-1 flex-col items-center justify-center gap-2 sm:gap-3">
+		{#if listen}
+			<p
+				class="flex shrink-0 items-center gap-2 rounded-full bg-[var(--card-accent)]/45 px-4 py-1 font-display text-lg font-extrabold sm:text-xl dark:bg-[var(--card-accent-dark)]/45"
+			>
+				<span aria-hidden="true">👏 {listen.emoji}</span>
+				<span class="sr-only">{t('listenPrompt')}</span>
+				{listen.word}
+			</p>
+		{/if}
 		{#if storyEmoji.length > 0}
 			<p class="shrink-0 text-2xl tracking-widest sm:text-3xl" aria-hidden="true">
 				{storyEmoji.join(' ')}
 			</p>
 		{/if}
 		<p class="font-display {storyClass} text-center leading-snug font-semibold text-balance">
-			{card.story.text}
+			{#each storyParts as part, i (i)}{#if part.hit && answers.visible}<mark
+						class="rounded bg-transparent text-inherit underline decoration-[var(--card-text)]/50 decoration-2 underline-offset-4 dark:decoration-[var(--card-text-dark)]/50"
+						>{part.text}</mark
+					>{:else}{part.text}{/if}{/each}
 		</p>
 	</div>
 

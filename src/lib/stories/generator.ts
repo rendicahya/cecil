@@ -1,4 +1,5 @@
 import type { Difficulty, GeneratedStory, Language } from '../types';
+import { generateListenStory } from './listen';
 import { generateLogicStory } from './logic';
 import { generateMathStory } from './math';
 import { pickStoryTemplate } from './templates';
@@ -15,6 +16,9 @@ const MATH_SHARE = 0.25;
 
 /** About one card in five is a small logic puzzle. */
 const LOGIC_SHARE = 0.2;
+
+/** About one card in seven is a "clap when you hear …" listening game. */
+const LISTEN_SHARE = 0.15;
 
 /** Shown next to the main character, whose name may be a custom one. */
 const CHARACTER_EMOJI = '🧒';
@@ -50,7 +54,9 @@ export function generateStory(
 			? generateMathStory(difficulty, language, pool)
 			: roll < MATH_SHARE + LOGIC_SHARE
 				? generateLogicStory(difficulty, language, pool)
-				: pickStoryTemplate(difficulty, language)(pool);
+				: roll < MATH_SHARE + LOGIC_SHARE + LISTEN_SHARE
+					? generateListenStory(difficulty, language, pool)
+					: pickStoryTemplate(difficulty, language)(pool);
 	const emoji = EMOJI_BY_LANGUAGE[language];
 	return {
 		...story,

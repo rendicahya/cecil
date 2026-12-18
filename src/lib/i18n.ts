@@ -39,7 +39,9 @@ const STRINGS = {
 		namesMix: 'Sesekali pakai nama lain secara acak juga',
 		close: 'Tutup',
 		updateAvailable: 'Versi baru Cecil tersedia.',
-		updateReload: 'Muat ulang'
+		updateReload: 'Muat ulang',
+		listenLabel: 'Tepuk Kalau Dengar',
+		listenPrompt: 'Tepuk tangan tiap dengar'
 	},
 	en: {
 		pageTitle: 'Cecil — Little Stories',
@@ -78,7 +80,9 @@ const STRINGS = {
 		namesMix: 'Also use other names at random now and then',
 		close: 'Close',
 		updateAvailable: 'A new version of Cecil is available.',
-		updateReload: 'Reload'
+		updateReload: 'Reload',
+		listenLabel: 'Clap When You Hear',
+		listenPrompt: 'Clap when you hear'
 	}
 } satisfies Record<Language, Record<string, string>>;
 
